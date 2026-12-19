@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="version" content="1.4">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="骆丁祎的伊甸园。看插画、品牌、包装、展览、网站与文创，循着创作脉络走进作品。Luo Dingyi’s design portfolio.">
+<title>骆丁祎作品集 · Luo Dingyi Portfolio</title>
+<link rel="icon" href="assets/stamp.svg">
+<link rel="stylesheet" href="portfolio.css?v=14">
+<script>
+let artworkReady
+function loadArtwork(){
+ return artworkReady ||= new Promise(resolve=>{
+  const script=document.createElement('script')
+  script.src='woodland.js'
+  script.onload=resolve
+  script.onerror=()=>{artworkReady=null;script.remove();window.gardenDrawing='';resolve()}
+  document.head.append(script)
+ })
+}
+if(!location.hash||location.hash==='#home'){
+ loadArtwork()
+ const tall=matchMedia('(max-aspect-ratio: 9/10)').matches
+ const background=document.createElement('link')
+ background.rel='preload'; background.as='image'; background.imageSizes='100vw'
+ background.imageSrcset=tall?'assets/garden-tall-light.webp 960w, assets/garden-tall.webp 2000w':'assets/garden-light.webp 1760w, assets/garden.webp 3200w'
+ document.head.append(background)
+}
+</script>
+<script src="portfolio.js?v=14" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至内容</a>
+<header id="mast"></header>
+<main id="main" tabindex="-1"></main>
+<dialog id="light" aria-label="作品大图">
+  <div class="view-controls"><span id="count" aria-live="polite"></span><small id="dimensions"></small><a id="source-file" hidden target="_blank" rel="noopener" aria-label="打开 PNG · Open PNG"></a><button id="native-size" type="button" aria-label="实际像素 · Actual pixels" aria-pressed="false" hidden>1:1</button><button id="scale" type="button" aria-label="放大图片">＋</button><button id="close" type="button" aria-label="关闭大图">×</button></div>
+  <div class="view-image" tabindex="0"><img id="frame" alt="" draggable="false"></div>
+  <button id="prev" aria-label="上一幅">←</button><button id="next" aria-label="下一幅">→</button>
+</dialog>
+<dialog id="contact" aria-label="联系骆丁祎"></dialog>
+<noscript>请开启浏览器的 JavaScript 以浏览交互作品集。</noscript>
+</body>
+</html>
