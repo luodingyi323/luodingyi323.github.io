@@ -504,7 +504,7 @@ function biography(){
  ${section(7,copy(d.tools.join('　'))+copy('AI　'+d.assist.join('　')))}
  ${section(8,d.memberships.map(line=>copy(line)).join(''))}
  ${section(9,copy(d.interests.join('、'))+copy(d.language))}
- <div class="cv-horizon" aria-hidden="true">${resumeDrawing}</div>
+ <div class="cv-horizon" aria-hidden="true">${typeof resumeDrawing==='undefined'?'':resumeDrawing}</div>
  ${pageEnd(back('返回作品目录','Project index','#index'),resumeLink())}</article>`
 }
 // Graphic index of the actual artwork. Each preview goes to the corresponding part of the case.
@@ -1236,6 +1236,10 @@ function render(){
  useInk()
  mountPage(page==='home'?home():page==='list'?listing():entry?project(entry):page==='about'?about():catalogue())
  if(page==='home')releaseGarden=animateGarden(main.querySelector('.garden'))
+ if(page==='about'&&typeof resumeDrawing==='undefined')loadArtwork().then(()=>{
+   const horizon=main.querySelector('.cv-horizon')
+   if(horizon&&typeof resumeDrawing!=='undefined'&&!horizon.firstChild)horizon.innerHTML=resumeDrawing
+ })
  document.title=(entry?entry.title+' · ':page==='list'?data.categories[cat][0]+' · ':page==='about'?'关于 · ':'')+data.title+' · '+data.name
  main.focus({preventScroll:true})
  window.scrollTo(0,0)
